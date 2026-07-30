@@ -1,44 +1,227 @@
-Language Translator Assistant
-In this project, let's build a Language Translator Assistant using Google Gemini API to translate text from one language to another.
+# 🌐 Language Translator Assistant using Google Gemini API
 
-Set Up Instructions
-Click to view
-Note
-Before you begin, refer to the Cloud IDE Walkthrough to get familiar with the environment.
-Create a .env file in your project directory and add your Gemini API key:
+A simple Python application that translates text from one language to another using the **Google Gemini API** (`gemini-2.5-flash` model).
+
+---
+
+## 📌 Project Overview
+
+This project demonstrates how to build a Language Translator Assistant using the Google Gemini API. It reads the Gemini API key from a `.env` file, initializes the Gemini client, sends a translation prompt to the model, and prints only the translated text.
+
+---
+
+## 🚀 Features
+
+- Translate text between different languages
+- Uses **Google Gemini 2.5 Flash** model
+- Secure API key management with `.env`
+- Simple and beginner-friendly Python implementation
+- Prints only the translated output
+
+---
+
+## 📁 Project Structure
+
+```
+Language-Translator-Assistant/
+│
+├── app.py              # Main application
+├── .env                # Stores Gemini API key
+├── requirements.txt    # Project dependencies
+└── README.md           # Project documentation
+```
+
+---
+
+## ⚙️ Prerequisites
+
+- Python 3.10 or later
+- Google Gemini API Key
+
+---
+
+## 📦 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/language-translator-assistant.git
+```
+
+```bash
+cd language-translator-assistant
+```
+
+### 2. Create a Virtual Environment (Optional)
+
+**Windows**
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+**Linux/macOS**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 🔑 Configure API Key
+
+Create a `.env` file in the project root.
+
+```env
 GEMINI_API_KEY=your_api_key_here
-Completion Instructions
-Functionality to be implemented
+```
 
-Your code should implement the following functionality:
+Replace `your_api_key_here` with your actual Google Gemini API key.
 
-Load the .env file and read the Gemini API key using:
+---
 
-PYTHON
-1
+## 📚 Required Libraries
+
+Install manually if needed:
+
+```bash
+pip install google-genai python-dotenv
+```
+
+---
+
+## ▶️ How It Works
+
+1. Load the `.env` file.
+2. Read the Gemini API key using:
+
+```python
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-Initialize the Gemini client using the loaded API key.
-Complete the provided language_translator function that accepts a user_prompt and returns the translated text from the model.
-Use the gemini-2.5-flash model to generate the response.
-Call the language_translator function with a translation prompt and print the result.
-Print only the text content of the model's response.
-Important Note
-Click to view
+```
 
-The following instructions are required for the tests to pass:
+3. Initialize the Gemini client.
+4. Accept a translation prompt.
+5. Send the prompt to the **gemini-2.5-flash** model.
+6. Return only `response.text`.
+7. Print the translated text.
 
-Load the API key from .env using os.getenv("GEMINI_API_KEY").
-Use the google.genai module for all Gemini API interactions.
-Complete the language_translator function — it must accept a user_prompt parameter and return only response.text.
-Call the function with a translation prompt and print the returned text.
-The output must display only the translated text — no extra formatting or labels.
-Resources
-Documentation & Tutorials
-google-genai Documentation
-python-dotenv Documentation
-Submission Instructions
-Click to view
-Check the implementation.
-Run your code using python app.py.
-Verify the output by checking the printed translation in the terminal.
-Submit your code.
+---
+
+## 🧠 Functionality
+
+The application includes a function:
+
+```python
+language_translator(user_prompt)
+```
+
+### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| user_prompt | string | Translation prompt provided by the user |
+
+### Returns
+
+- Translated text (`response.text`)
+
+---
+
+## 💻 Example Prompt
+
+```text
+Translate the following sentence into Telugu:
+
+"Good Morning! Have a nice day."
+```
+
+### Example Output
+
+```text
+శుభోదయం! మీ రోజు ఆనందంగా గడవాలి.
+```
+
+---
+
+## ▶️ Run the Application
+
+```bash
+python app.py
+```
+
+---
+
+## 📖 Expected Output
+
+The terminal should display **only** the translated text.
+
+Example:
+
+```text
+Hola, ¿cómo estás?
+```
+
+---
+
+## 🛠 Technologies Used
+
+- Python
+- Google Gemini API
+- google-genai
+- python-dotenv
+
+---
+
+## 📋 Requirements
+
+```text
+google-genai
+python-dotenv
+```
+
+---
+
+## 📌 Important Notes
+
+- Store the API key only in the `.env` file.
+- Never hardcode the API key in your source code.
+- Use `os.getenv("GEMINI_API_KEY")` to load the key.
+- Use the `google.genai` module for Gemini API interactions.
+- Return only `response.text` from the translation function.
+- Print only the translated output without any additional labels.
+
+---
+
+## 🎯 Learning Outcomes
+
+After completing this project, you will understand how to:
+
+- Load environment variables securely
+- Configure the Google Gemini API
+- Use the `google.genai` Python SDK
+- Generate AI-powered translations
+- Build a simple AI assistant using Python
+
+---
+
+## 👨‍💻 Author
+
+**Venkateswarlu Kandukuri**
+
+B.Tech Computer Science and Engineering
+
+Aspiring AI & Full Stack Developer
+
+---
+
+## 📄 License
+
+This project is for educational and learning purposes.
